@@ -1,0 +1,46 @@
+Australia's Pharmaceutical Benefits Scheme (PBS) — Cost, Usage & Forecasting Analysis
+
+Analysis of a decade of Australia's PBS pharmaceutical spending data, identifying the largest cost drivers and forecasting future trends using deep learning time-series models.
+
+Tools: Python (pandas, TensorFlow/Keras) · Power BI · Excel
+
+Overview
+
+The Pharmaceutical Benefits Scheme (PBS) subsidises prescription medicine costs for Australian residents. This project analyzes historical PBS cost and script data (2015–2025) to answer three questions:
+
+How has PBS spending changed over time, and what's driving the growth?
+Which drug categories and age groups account for the majority of cost?
+Can we reliably forecast future PBS spending using time-series deep learning models?
+Key Findings
+PBS costs and prescription volumes show a steady upward trend, with a sharp acceleration after 2022–2023 reflecting rising healthcare demand.
+A small number of drug categories account for the majority of total cost — antineoplastic and immunomodulating agents (cancer/immune therapies) are the single highest-cost category, followed by respiratory and nervous system medications.
+The 65+ age group contributes the largest share of PBS expenditure, consistent with an aging population driving higher medication usage.
+Total prescription volume is rising in parallel with cost, indicating the growth is usage-driven, not just price-driven.
+Forecasting: LSTM vs RNN
+
+Two deep learning models were trained on the historical cost series to forecast future PBS spending:
+
+Model	Result
+LSTM	More stable and accurate; tracked the underlying trend more closely
+RNN	Tended to underestimate values and showed more variation
+
+Both models struggled to react to sudden spikes in the data, which is expected — neither architecture is designed to anticipate one-off shocks (e.g. policy changes) without external input features.
+
+Forecast conclusion: PBS costs are projected to keep rising, and LSTM is the more reliable model of the two for this kind of planning use case.
+
+Recommendations
+Focus cost-management attention on the highest-expense drug categories (led by antineoplastic/immunomodulating agents)
+Develop policy responses targeting the aging population (65+), the largest cost driver
+Improve forecasting accuracy by incorporating external factors — policy changes, population growth, inflation
+Adopt LSTM-based forecasting for planning and budget decisions over RNN
+Monitor for sudden cost shifts using real-time analytics rather than relying on the trend model alone
+pbs-pharma-cost-analysis/
+├── data/
+│   ├── raw/                     # Original PBS dataset
+│   └── processed/                # Cleaned data (main, yearly, monthly, growth)
+├── notebooks/
+│    # Data prep, EDA, LSTM/RNN forecasting model
+│   └── PBS_Final_Predictions.xlsx   # Forecast output (Actual vs LSTM vs RNN predictions)
+├── powerbi/
+│   └── pbs_dashboard.pbix        # Interactive dashboard (Overview, Trends, Category, Prediction, Findings)
+└── images/                       # Dashboard screenshots
